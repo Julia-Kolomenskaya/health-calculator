@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physical Health — недельный скоринг</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">Physical Health</p>
+      <h1>Как прошла неделя?</h1>
+      <p class="subtitle">
+        Введи средние значения за 7 дней — калькулятор посчитает баллы и подскажет, всё ли ок.
+      </p>
+    </header>
+
+    <form id="health-form" class="form" novalidate>
+      <label class="field">
+        <span class="field-label">Полноценных приёмов пищи в день (в среднем)</span>
+        <span class="field-hint">Завтрак, обед, ужин — с белком и овощами</span>
+        <input type="number" id="meals" min="0" max="10" step="0.5" placeholder="Например, 3" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Часов сна в сутки (в среднем)</span>
+        <span class="field-hint">Сколько спала в среднем за ночь</span>
+        <input type="number" id="sleep" min="0" max="16" step="0.5" placeholder="Например, 7.5" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Прогулок за неделю</span>
+        <span class="field-hint">От 20 минут на свежем воздухе</span>
+        <input type="number" id="walks" min="0" max="21" step="1" placeholder="Например, 5" required>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Тренировок за неделю</span>
+        <span class="field-hint">Зал, йога, бег, силовая — любая активность от 30 мин</span>
+        <input type="number" id="workouts" min="0" max="14" step="1" placeholder="Например, 3" required>
+      </label>
+
+      <button type="submit" class="btn-calc">Посчитать баллы</button>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <p class="result-score"><span id="score-value">0</span> <span class="result-max">/ 100</span></p>
+      <p id="result-status" class="result-status"></p>
+      <p id="result-text" class="result-text"></p>
+      <ul id="result-tips" class="result-tips"></ul>
+    </section>
+
+    <details class="rules">
+      <summary>Как считаются баллы</summary>
+      <ul>
+        <li><strong>Питание</strong> — до 25 баллов (оптимум 3–4 приёма)</li>
+        <li><strong>Сон</strong> — до 25 баллов (оптимум 7–9 часов)</li>
+        <li><strong>Прогулки</strong> — до 25 баллов (оптимум 5+ в неделю)</li>
+        <li><strong>Тренировки</strong> — до 25 баллов (оптимум 3–5 в неделю)</li>
+        <li><strong>75+</strong> — отлично · <strong>50–74</strong> — нормально · <strong>ниже 50</strong> — стоит подтянуть</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
